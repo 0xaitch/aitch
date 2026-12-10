@@ -302,6 +302,18 @@
   @media (hover: hover) { .projects-list.has-open .project-card:not(.open) { opacity: 0.55; } }
   @media (prefers-reduced-motion: reduce) { .project-details, .project-grid { transition: none; } }
 
+  .project-slot { position: relative; }
+  @media (hover: hover) and (min-width: 761px) {
+    .projects-list { position: relative; z-index: 5; }
+    .project-card { position: absolute; top: 0; left: 0; right: 0; }
+    .project-card.open {
+      z-index: 2;
+      background: rgba(15,15,21,0.97);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 40px 90px -20px rgba(0,0,0,0.85), 0 24px 70px -30px rgba(240,184,102,0.25);
+    }
+  }
+
   .contact { text-align: center; padding: 100px 32px; }
   .contact h2 { font-size: clamp(36px, 6vw, 64px); font-weight: 500; letter-spacing: -0.035em; line-height: 1; margin-bottom: 24px; color: var(--ink); }
   .contact h2 .accent { background: linear-gradient(110deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; font-style: italic; font-weight: 400; display: inline-block; padding: 0 0.12em 0.08em 0.05em; margin: 0 -0.05em; line-height: 1.15; }
@@ -624,7 +636,8 @@
     </div>
     <div class="projects-list">
 
-      <article class="project-card reveal" tabindex="0">
+      <div class="project-slot reveal">
+      <article class="project-card" tabindex="0">
         <div class="project-head">
           <div class="project-name">Security GTM Copilot</div>
           <span class="project-status">live</span>
@@ -666,8 +679,10 @@
           </div>
         </div>
       </article>
+      </div>
 
-      <article class="project-card reveal" tabindex="0">
+      <div class="project-slot reveal">
+      <article class="project-card" tabindex="0">
         <div class="project-head">
           <div class="project-name">GM Brypto</div>
           <span class="project-status">live</span>
@@ -708,6 +723,7 @@
           </div>
         </div>
       </article>
+      </div>
 
     </div>
   </section>
@@ -811,6 +827,23 @@
     card.addEventListener('focusin', () => { if (canHover) setOpen(card, true); });
     card.addEventListener('focusout', (e) => { if (!card.contains(e.relatedTarget) && !card.matches(':hover')) setOpen(card, false); });
   });
+
+  const overlayMQ = window.matchMedia('(hover: hover) and (min-width: 761px)');
+  const projSlots = [...document.querySelectorAll('.project-slot')];
+  const sizeSlots = () => {
+    projSlots.forEach(s => { s.style.height = ''; s.firstElementChild.style.minHeight = ''; });
+    if (!overlayMQ.matches) return;
+    const collapsed = projSlots.map(s => {
+      const card = s.firstElementChild;
+      return card.offsetHeight - card.querySelector('.project-details').offsetHeight;
+    });
+    const h = Math.max(...collapsed);
+    projSlots.forEach(s => { s.style.height = h + 'px'; s.firstElementChild.style.minHeight = h + 'px'; });
+  };
+  sizeSlots();
+  window.addEventListener('resize', sizeSlots);
+  overlayMQ.addEventListener('change', sizeSlots);
+  if (document.fonts) document.fonts.ready.then(sizeSlots);
 
   const io = new IntersectionObserver((entries) => {
     entries.forEach(e => {
