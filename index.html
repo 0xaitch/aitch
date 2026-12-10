@@ -255,32 +255,52 @@
   .tech-pill:hover { border-color: var(--line-2); color: var(--ink); background: rgba(255,255,255,0.03); }
   .tech-pill .ico { font-size: 13px; color: var(--accent); font-family: 'JetBrains Mono', monospace; }
 
-  .projects-list { display: flex; flex-direction: column; gap: 20px; }
+  .projects-list { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; margin-top: 32px; }
+  @media (max-width: 760px) { .projects-list { grid-template-columns: 1fr; } }
   .project-card {
-    position: relative; overflow: hidden;
+    position: relative; overflow: hidden; cursor: pointer; outline: none;
     background: var(--card); border: 1px solid var(--line); border-radius: 16px;
-    padding: 30px 32px; transition: border-color 0.25s, background 0.25s;
+    padding: 26px 26px 22px;
+    transition: border-color 0.3s, background 0.3s, opacity 0.35s, box-shadow 0.3s;
   }
-  .project-card::before { content: ''; position: absolute; top: 0; left: 20px; right: 20px; height: 1px; background: linear-gradient(90deg, transparent, var(--accent), var(--accent-2), transparent); opacity: 0.45; }
-  .project-card:hover { border-color: var(--line-2); background: rgba(255,255,255,0.035); }
-  .project-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; margin-bottom: 6px; }
-  .project-name { font-size: 22px; font-weight: 500; letter-spacing: -0.02em; color: var(--ink); }
-  .project-tagline { color: var(--ink-dim); font-size: 14.5px; margin-bottom: 22px; max-width: 640px; }
+  .project-card::before { content: ''; position: absolute; top: 0; left: 20px; right: 20px; height: 1px; background: linear-gradient(90deg, transparent, var(--accent), var(--accent-2), transparent); opacity: 0.45; transition: opacity 0.3s; }
+  .project-card.open, .project-card:focus-visible { border-color: rgba(240,184,102,0.35); background: rgba(255,255,255,0.04); box-shadow: 0 24px 70px -30px rgba(240,184,102,0.25); }
+  .project-card.open::before { opacity: 1; }
+  .project-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+  .project-name { font-size: 21px; font-weight: 500; letter-spacing: -0.02em; color: var(--ink); }
+  .project-tagline { color: var(--ink-dim); font-size: 14px; line-height: 1.55; min-height: 3.1em; }
   .project-status { display: inline-flex; align-items: center; gap: 7px; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.12em; color: #4ade80; padding: 4px 10px; border: 1px solid rgba(74,222,128,0.25); border-radius: 100px; background: rgba(74,222,128,0.06); }
   .project-status::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 8px #4ade80; animation: blink 2.4s ease-in-out infinite; }
-  .project-grid { display: grid; grid-template-columns: 1fr 1.35fr; gap: 28px; }
-  @media (max-width: 760px) { .project-grid { grid-template-columns: 1fr; gap: 20px; } }
+  .project-hint { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: var(--ink-mute); text-transform: uppercase; transition: color 0.3s; }
+  .project-hint .plus { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border: 1px solid var(--line-2); border-radius: 5px; color: var(--accent); transition: border-color 0.3s, background 0.3s; }
+  .project-hint .plus::after { content: "+"; }
+  .project-card.open .project-hint .plus::after { content: "−"; }
+  .project-hint .when-open { display: none; }
+  .project-card.open .project-hint { color: var(--accent); }
+  .project-card.open .project-hint .plus { border-color: var(--accent); background: var(--accent-dim); }
+  .project-card.open .project-hint .when-open { display: inline; }
+  .project-card.open .project-hint .when-closed { display: none; }
+  .hint-touch { display: none; }
+  @media (hover: none) { .hint-hover { display: none; } .hint-touch { display: inline; } }
+
+  .project-details { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+  .project-details-inner { overflow: hidden; min-height: 0; }
+  .project-card.open .project-details { grid-template-rows: 1fr; }
+  .project-grid { display: grid; gap: 20px; padding-top: 20px; opacity: 0; transform: translateY(-6px); transition: opacity 0.35s, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1); }
+  .project-card.open .project-grid { opacity: 1; transform: none; transition-delay: 0.08s; }
   .project-label { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.16em; color: var(--accent); margin-bottom: 10px; }
-  .project-problem { color: var(--ink-dim); font-size: 14px; line-height: 1.65; }
+  .project-problem { color: var(--ink-dim); font-size: 13.5px; line-height: 1.65; }
   .project-problem strong { color: var(--ink); font-weight: 500; }
   .project-card .job-points li { font-size: 13px; color: var(--ink-dim); }
   .project-card .job-points strong { color: var(--ink); font-weight: 500; }
-  .project-foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 18px; flex-wrap: wrap; margin-top: 24px; padding-top: 20px; border-top: 1px dashed var(--line-2); }
-  .stack-chips { display: flex; flex-wrap: wrap; gap: 6px; flex: 1; min-width: 240px; }
+  .project-foot { display: flex; flex-direction: column; gap: 14px; margin-top: 20px; padding-top: 18px; border-top: 1px dashed var(--line-2); }
+  .stack-chips { display: flex; flex-wrap: wrap; gap: 6px; }
   .chip { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-dim); padding: 4px 9px; border: 1px solid var(--line-2); border-radius: 6px; background: rgba(255,255,255,0.02); }
   .project-links { display: flex; gap: 8px; flex-wrap: wrap; }
   .project-links a { font-family: 'JetBrains Mono', monospace; font-size: 12px; padding: 8px 14px; border: 1px solid var(--line-2); border-radius: 8px; color: var(--ink); transition: all 0.2s; }
   .project-links a:hover { border-color: var(--accent); background: var(--accent-dim); color: var(--accent); }
+  @media (hover: hover) { .projects-list.has-open .project-card:not(.open) { opacity: 0.55; } }
+  @media (prefers-reduced-motion: reduce) { .project-details, .project-grid { transition: none; } }
 
   .contact { text-align: center; padding: 100px 32px; }
   .contact h2 { font-size: clamp(36px, 6vw, 64px); font-weight: 500; letter-spacing: -0.035em; line-height: 1; margin-bottom: 24px; color: var(--ink); }
@@ -604,12 +624,14 @@
     </div>
     <div class="projects-list">
 
-      <article class="project-card reveal">
+      <article class="project-card reveal" tabindex="0">
         <div class="project-head">
           <div class="project-name">Security GTM Copilot</div>
           <span class="project-status">live</span>
         </div>
         <p class="project-tagline">Which Web3 projects are likely to buy a security service right now, and who do I talk to?</p>
+        <div class="project-hint"><span class="plus" aria-hidden="true"></span><span class="when-closed"><span class="hint-hover">hover for details</span><span class="hint-touch">tap for details</span></span><span class="when-open">the problem &amp; what it does</span></div>
+        <div class="project-details"><div class="project-details-inner">
         <div class="project-grid">
           <div>
             <div class="project-label">// the problem</div>
@@ -630,6 +652,7 @@
             </ul>
           </div>
         </div>
+        </div></div>
         <div class="project-foot">
           <div class="stack-chips">
             <span class="chip">Next.js 16</span><span class="chip">React 19</span><span class="chip">TypeScript</span>
@@ -644,12 +667,14 @@
         </div>
       </article>
 
-      <article class="project-card reveal">
+      <article class="project-card reveal" tabindex="0">
         <div class="project-head">
           <div class="project-name">GM Brypto</div>
           <span class="project-status">live</span>
         </div>
         <p class="project-tagline">A free daily crypto brief in Telegram that learns from each reader, plus a live terminal-style website.</p>
+        <div class="project-hint"><span class="plus" aria-hidden="true"></span><span class="when-closed"><span class="hint-hover">hover for details</span><span class="hint-touch">tap for details</span></span><span class="when-open">the problem &amp; what it does</span></div>
+        <div class="project-details"><div class="project-details-inner">
         <div class="project-grid">
           <div>
             <div class="project-label">// the problem</div>
@@ -670,6 +695,7 @@
             </ul>
           </div>
         </div>
+        </div></div>
         <div class="project-foot">
           <div class="stack-chips">
             <span class="chip">TypeScript</span><span class="chip">grammY</span><span class="chip">Telegram Bot API</span>
@@ -759,6 +785,32 @@
   }
   tickClock();
   setInterval(tickClock, 1000);
+
+  /* ─── Project cards: expand on hover (desktop), tap (touch) or keyboard focus ─── */
+  const projList = document.querySelector('.projects-list');
+  const projCards = [...document.querySelectorAll('.project-card')];
+  const canHover = window.matchMedia('(hover: hover)').matches;
+  const setOpen = (card, on) => {
+    card.classList.toggle('open', on);
+    card.setAttribute('aria-expanded', on);
+    projList.classList.toggle('has-open', projCards.some(c => c.classList.contains('open')));
+  };
+  projCards.forEach(card => {
+    card.setAttribute('aria-expanded', 'false');
+    if (canHover) {
+      card.addEventListener('mouseenter', () => setOpen(card, true));
+      card.addEventListener('mouseleave', () => { if (card.contains(document.activeElement)) document.activeElement.blur(); setOpen(card, false); });
+    }
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('a') || canHover) return;
+      setOpen(card, !card.classList.contains('open'));
+    });
+    card.addEventListener('keydown', (e) => {
+      if ((e.key === 'Enter' || e.key === ' ') && e.target === card) { e.preventDefault(); setOpen(card, !card.classList.contains('open')); }
+    });
+    card.addEventListener('focusin', () => { if (canHover) setOpen(card, true); });
+    card.addEventListener('focusout', (e) => { if (!card.contains(e.relatedTarget) && !card.matches(':hover')) setOpen(card, false); });
+  });
 
   const io = new IntersectionObserver((entries) => {
     entries.forEach(e => {
