@@ -166,6 +166,8 @@
   .statusbar .dot { width: 6px; height: 6px; background: var(--accent); border-radius: 50%; box-shadow: 0 0 8px var(--accent); animation: blink 2.4s ease-in-out infinite; }
   @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
   .statusbar .sep { color: var(--ink-mute); opacity: 0.5; }
+  .statusbar .brand { display: inline-flex; align-items: center; gap: 8px; color: var(--ink-dim); }
+  .statusbar .avatar { width: 22px; height: 22px; display: block; margin: -4px 0; }
   @media (max-width: 700px) { .statusbar .hide-mobile { display: none; } }
 
   nav {
@@ -417,7 +419,7 @@
 <div class="statusbar">
   <div class="left">
     <span class="dot"></span>
-    <span>0xaitch</span>
+    <span class="brand"><img class="avatar" src="icon-192.png" alt="" width="22" height="22" />0xaitch</span>
     <span class="sep hide-mobile">·</span>
     <span class="hide-mobile">v1.1</span>
   </div>
