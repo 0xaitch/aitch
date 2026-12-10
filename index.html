@@ -174,6 +174,7 @@
     max-width: calc(100vw - 24px);
   }
   @media (max-width: 520px) { nav { gap: 0; padding: 5px; } nav a { padding: 6px 11px; font-size: 12px; } }
+  @media (max-width: 440px) { nav a { padding: 6px 8px; font-size: 11.5px; } nav a[href="#home"] { display: none; } }
   nav a { padding: 7px 14px; border-radius: 100px; font-size: 13px; font-weight: 500; color: var(--ink-dim); transition: all 0.2s; white-space: nowrap; line-height: 1.2; }
   nav a:hover { color: var(--ink); background: rgba(255,255,255,0.04); }
   nav a.cta { background: var(--ink); color: var(--bg); }
@@ -253,6 +254,33 @@
   .tech-pill { padding: 12px 16px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; font-size: 13.5px; color: var(--ink-dim); display: flex; align-items: center; gap: 10px; transition: all 0.2s; }
   .tech-pill:hover { border-color: var(--line-2); color: var(--ink); background: rgba(255,255,255,0.03); }
   .tech-pill .ico { font-size: 13px; color: var(--accent); font-family: 'JetBrains Mono', monospace; }
+
+  .projects-list { display: flex; flex-direction: column; gap: 20px; }
+  .project-card {
+    position: relative; overflow: hidden;
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    padding: 30px 32px; transition: border-color 0.25s, background 0.25s;
+  }
+  .project-card::before { content: ''; position: absolute; top: 0; left: 20px; right: 20px; height: 1px; background: linear-gradient(90deg, transparent, var(--accent), var(--accent-2), transparent); opacity: 0.45; }
+  .project-card:hover { border-color: var(--line-2); background: rgba(255,255,255,0.035); }
+  .project-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; margin-bottom: 6px; }
+  .project-name { font-size: 22px; font-weight: 500; letter-spacing: -0.02em; color: var(--ink); }
+  .project-tagline { color: var(--ink-dim); font-size: 14.5px; margin-bottom: 22px; max-width: 640px; }
+  .project-status { display: inline-flex; align-items: center; gap: 7px; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.12em; color: #4ade80; padding: 4px 10px; border: 1px solid rgba(74,222,128,0.25); border-radius: 100px; background: rgba(74,222,128,0.06); }
+  .project-status::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 8px #4ade80; animation: blink 2.4s ease-in-out infinite; }
+  .project-grid { display: grid; grid-template-columns: 1fr 1.35fr; gap: 28px; }
+  @media (max-width: 760px) { .project-grid { grid-template-columns: 1fr; gap: 20px; } }
+  .project-label { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.16em; color: var(--accent); margin-bottom: 10px; }
+  .project-problem { color: var(--ink-dim); font-size: 14px; line-height: 1.65; }
+  .project-problem strong { color: var(--ink); font-weight: 500; }
+  .project-card .job-points li { font-size: 13px; color: var(--ink-dim); }
+  .project-card .job-points strong { color: var(--ink); font-weight: 500; }
+  .project-foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 18px; flex-wrap: wrap; margin-top: 24px; padding-top: 20px; border-top: 1px dashed var(--line-2); }
+  .stack-chips { display: flex; flex-wrap: wrap; gap: 6px; flex: 1; min-width: 240px; }
+  .chip { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-dim); padding: 4px 9px; border: 1px solid var(--line-2); border-radius: 6px; background: rgba(255,255,255,0.02); }
+  .project-links { display: flex; gap: 8px; flex-wrap: wrap; }
+  .project-links a { font-family: 'JetBrains Mono', monospace; font-size: 12px; padding: 8px 14px; border: 1px solid var(--line-2); border-radius: 8px; color: var(--ink); transition: all 0.2s; }
+  .project-links a:hover { border-color: var(--accent); background: var(--accent-dim); color: var(--accent); }
 
   .contact { text-align: center; padding: 100px 32px; }
   .contact h2 { font-size: clamp(36px, 6vw, 64px); font-weight: 500; letter-spacing: -0.035em; line-height: 1; margin-bottom: 24px; color: var(--ink); }
@@ -370,8 +398,9 @@
 <nav>
   <a href="#home">Home</a>
   <a href="#work">Work</a>
-  <a href="#talks">Talks</a>
   <a href="#toolkit">Toolkit</a>
+  <a href="#projects">Projects</a>
+  <a href="#talks">Talks</a>
   <a href="#contact" class="cta">Get in touch</a>
 </nav>
 
@@ -542,11 +571,128 @@
     </div>
   </section>
 
-  <!-- TALKS -->
-  <section id="talks">
+  <!-- TOOLKIT -->
+  <section id="toolkit">
     <div class="sec-num" aria-hidden="true">02</div>
     <div class="reveal">
-      <div class="eyebrow">02 / Speaking</div>
+      <div class="eyebrow">02 / Toolkit</div>
+      <h2 class="section-title">How I get deals <em>done.</em></h2>
+      <p class="stack-intro">I run my desk like a product team: a stack of AI agents handles
+        the repetitive work so I can stay focused on strategy, partnerships, and the next deal.</p>
+    </div>
+    <div class="tech-grid reveal">
+      <div class="tech-pill"><span class="ico">→</span>AI agent orchestration</div>
+      <div class="tech-pill"><span class="ico">→</span>Workflow automation</div>
+      <div class="tech-pill"><span class="ico">→</span>LLM-powered ops</div>
+      <div class="tech-pill"><span class="ico">→</span>Automated lead follow-ups</div>
+      <div class="tech-pill"><span class="ico">→</span>Social scraping &amp; signals</div>
+      <div class="tech-pill"><span class="ico">→</span>Internal AI tooling</div>
+      <div class="tech-pill"><span class="ico">→</span>Prompt &amp; agent design</div>
+      <div class="tech-pill"><span class="ico">→</span>Ecosystem strategy</div>
+      <div class="tech-pill"><span class="ico">→</span>Full sales cycle ownership</div>
+      <div class="tech-pill"><span class="ico">→</span>KOL network building</div>
+      <div class="tech-pill"><span class="ico">→</span>CRM &amp; pipeline management</div>
+      <div class="tech-pill"><span class="ico">→</span>Enterprise &amp; institutional sales</div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="sec-num" aria-hidden="true">03</div>
+    <div class="reveal">
+      <div class="eyebrow">03 / Projects</div>
+      <h2 class="section-title">Things I've built, <em>and shipped.</em></h2>
+      <p class="stack-intro">Each one started with a problem I kept running into. Both are live and free to use.</p>
+    </div>
+    <div class="projects-list">
+
+      <article class="project-card reveal">
+        <div class="project-head">
+          <div class="project-name">Security GTM Copilot</div>
+          <span class="project-status">live</span>
+        </div>
+        <p class="project-tagline">Which Web3 projects are likely to buy a security service right now, and who do I talk to?</p>
+        <div class="project-grid">
+          <div>
+            <div class="project-label">// the problem</div>
+            <p class="project-problem">Selling audits, pentests or SOC 2 to crypto projects means
+              <strong>hours of manual research per lead</strong>: the website, GitHub, past audits,
+              funding news, launch dates, and finding the right person. Most of that time goes to
+              projects that <strong>just finished an audit or aren't ready to buy</strong>. I hit
+              this every day selling audits, so I built the research desk I wanted.</p>
+          </div>
+          <div>
+            <div class="project-label">// what it does</div>
+            <ul class="job-points">
+              <li>Paste a <strong>website, X handle or contract address</strong>. About 10 seconds later you get a 1–10 score for each of 16 security services, with the reasoning broken down.</li>
+              <li>Surfaces <strong>why now</strong>: dated, sourced triggers like a raise, a mainnet launch or an incident. It also finds <strong>decision makers</strong> in public sources and says how sure it is they work there.</li>
+              <li>Scores come from <strong>plain code, not an LLM</strong>, so the same input always gives the same score. Weights: need, coverage gap, timing, budget and reach. A project that was just audited is capped at 3/10. Without a dated trigger, the cap is 6/10.</li>
+              <li><strong>For security firms:</strong> it reads your site, detects what you sell and tailors every report to your fit: languages and chains, deal size, capacity and competitors. <strong>For projects:</strong> it shows what security the project actually needs.</li>
+              <li>For a contract address, it finds the deployments across <strong>10 EVM chains</strong>, follows proxies and reads the verified source to see what the code does.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="project-foot">
+          <div class="stack-chips">
+            <span class="chip">Next.js 16</span><span class="chip">React 19</span><span class="chip">TypeScript</span>
+            <span class="chip">Zod</span><span class="chip">Vitest</span><span class="chip">Vercel</span>
+            <span class="chip">DefiLlama</span><span class="chip">GitHub API</span><span class="chip">Sourcify</span>
+            <span class="chip">EVM RPC</span><span class="chip">RSS / news</span>
+          </div>
+          <div class="project-links">
+            <a href="https://gtm-copilot-five.vercel.app" target="_blank" rel="noopener">→ live app</a>
+            <a href="https://github.com/0xaitch/gtm_copilot" target="_blank" rel="noopener">→ github</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-card reveal">
+        <div class="project-head">
+          <div class="project-name">GM Brypto</div>
+          <span class="project-status">live</span>
+        </div>
+        <p class="project-tagline">A free daily crypto brief in Telegram that learns from each reader, plus a live terminal-style website.</p>
+        <div class="project-grid">
+          <div>
+            <div class="project-label">// the problem</div>
+            <p class="project-problem">Crypto news is <strong>mostly noise</strong>: dozens of
+              outlets repeat the same story, rumours read like facts, and the good digests sit
+              behind <strong>paywalls or ads</strong>. People need the few stories that matter
+              for <em>their</em> coins, checked across sources, every morning. I believe
+              information should be free, so it costs nothing to read and nothing to run.</p>
+          </div>
+          <div>
+            <div class="project-label">// what it does</div>
+            <ul class="job-points">
+              <li>Sends <strong>one card each morning at the reader's own time</strong>. It has the headline and three stories, each marked <strong>confirmed, developing or rumour</strong>, plus fear &amp; greed and up to 8 of the reader's coins with 24h charts.</li>
+              <li>Pulls stories from Bloomberg, CoinDesk, The Block, Decrypt and other sources every 5 minutes and groups reports of the same story. A story counts as confirmed when a tier-1 outlet or two outlets report it, and every story links to its sources.</li>
+              <li><strong>Learns from each reader</strong>: what they tap and rate decides which coins and topics they see. Someone who reads privacy stories gets ZEC on their card.</li>
+              <li>On the website: a live wire of every headline as it arrives, and share cards for X, Telegram and LinkedIn. JSON Feed, RSS and llms.txt let <strong>AI agents</strong> read it too.</li>
+              <li>Runs at <strong>$0</strong> on free tiers: Vercel serverless webhooks, plus Supabase Postgres with pg_cron for 5-minute ticks.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="project-foot">
+          <div class="stack-chips">
+            <span class="chip">TypeScript</span><span class="chip">grammY</span><span class="chip">Telegram Bot API</span>
+            <span class="chip">Satori + resvg</span><span class="chip">Drizzle ORM</span><span class="chip">Supabase Postgres</span>
+            <span class="chip">pg_cron</span><span class="chip">Vercel</span><span class="chip">CoinGecko API</span><span class="chip">Vitest</span>
+          </div>
+          <div class="project-links">
+            <a href="https://gm-brypto.vercel.app" target="_blank" rel="noopener">→ website</a>
+            <a href="https://t.me/gmbryptobot" target="_blank" rel="noopener">→ telegram bot</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- TALKS -->
+  <section id="talks">
+    <div class="sec-num" aria-hidden="true">04</div>
+    <div class="reveal">
+      <div class="eyebrow">04 / Speaking</div>
       <h2 class="section-title">Public Appearance <em>Highlights.</em></h2>
     </div>
     <div class="appearances-list reveal">
@@ -580,36 +726,11 @@
     </div>
   </section>
 
-  <!-- TOOLKIT -->
-  <section id="toolkit">
-    <div class="sec-num" aria-hidden="true">03</div>
-    <div class="reveal">
-      <div class="eyebrow">03 / Toolkit</div>
-      <h2 class="section-title">How I get deals <em>done.</em></h2>
-      <p class="stack-intro">I run my desk like a product team: a stack of AI agents handles
-        the repetitive work so I can stay focused on strategy, partnerships, and the next deal.</p>
-    </div>
-    <div class="tech-grid reveal">
-      <div class="tech-pill"><span class="ico">→</span>AI agent orchestration</div>
-      <div class="tech-pill"><span class="ico">→</span>Workflow automation</div>
-      <div class="tech-pill"><span class="ico">→</span>LLM-powered ops</div>
-      <div class="tech-pill"><span class="ico">→</span>Automated lead follow-ups</div>
-      <div class="tech-pill"><span class="ico">→</span>Social scraping &amp; signals</div>
-      <div class="tech-pill"><span class="ico">→</span>Internal AI tooling</div>
-      <div class="tech-pill"><span class="ico">→</span>Prompt &amp; agent design</div>
-      <div class="tech-pill"><span class="ico">→</span>Ecosystem strategy</div>
-      <div class="tech-pill"><span class="ico">→</span>Full sales cycle ownership</div>
-      <div class="tech-pill"><span class="ico">→</span>KOL network building</div>
-      <div class="tech-pill"><span class="ico">→</span>CRM &amp; pipeline management</div>
-      <div class="tech-pill"><span class="ico">→</span>Enterprise &amp; institutional sales</div>
-    </div>
-  </section>
-
   <!-- CONTACT -->
   <section class="contact" id="contact">
-    <div class="sec-num" aria-hidden="true" style="left: 50%; right: auto; transform: translateX(-50%); opacity: 0.5;">04</div>
+    <div class="sec-num" aria-hidden="true" style="left: 50%; right: auto; transform: translateX(-50%); opacity: 0.5;">05</div>
     <div class="reveal">
-      <div class="eyebrow" style="justify-content:center;">04 / Inbox open</div>
+      <div class="eyebrow" style="justify-content:center;">05 / Inbox open</div>
       <h2>Let's <span class="accent">talk</span>.</h2>
       <p style="color: var(--ink-dim); font-size: 16px; max-width: 520px; margin: 0 auto;">
         If you're building for the long term and want a kick-ass BD, GTM, or sales partner,
