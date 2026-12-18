@@ -637,7 +637,7 @@
     <div class="reveal">
       <div class="eyebrow">03 / Projects</div>
       <h2 class="section-title">Things I've built, <em>and shipped.</em></h2>
-      <p class="stack-intro">Each one started with a problem I kept running into. Both are live and free to use.</p>
+      <p class="stack-intro">Each one started with a problem I kept running into. All of them are live and free to use.</p>
     </div>
     <div class="projects-list">
 
@@ -725,6 +725,52 @@
           <div class="project-links">
             <a href="https://gm-brypto.vercel.app" target="_blank" rel="noopener">→ website</a>
             <a href="https://t.me/gmbryptobot" target="_blank" rel="noopener">→ telegram bot</a>
+          </div>
+        </div>
+      </article>
+      </div>
+
+      <div class="project-slot reveal">
+      <article class="project-card" tabindex="0">
+        <div class="project-head">
+          <div class="project-name">Fault Lines</div>
+          <span class="project-status">live</span>
+        </div>
+        <p class="project-tagline">Who on your watchlist is inside a DeFi protocol, how much of their money is at stake, and who can still be drained if it breaks.</p>
+        <div class="project-hint"><span class="plus" aria-hidden="true"></span><span class="when-closed"><span class="hint-hover">hover for details</span><span class="hint-touch">tap for details</span></span><span class="when-open">the problem &amp; what it does</span></div>
+        <div class="project-details"><div class="project-details-inner">
+        <div class="project-grid">
+          <div>
+            <div class="project-label">// the problem</div>
+            <p class="project-problem">When a DeFi protocol is exploited, the money lost mostly
+              belongs to <strong>other teams</strong>: DAO treasuries, funds and whales sitting
+              in its pools, often with <strong>old token approvals still open</strong>. Wallets
+              and explorers only answer "what does this wallet hold?", one wallet at a time.
+              Nothing shows, across many wallets at once, <strong>who is exposed to a protocol
+              and who can still be drained through it</strong>, so people find out after the hack.</p>
+          </div>
+          <div>
+            <div class="project-label">// what it does</div>
+            <ul class="job-points">
+              <li>Scans a watchlist of treasury wallets with the <strong>Zerion API</strong> and maps where the money sits, app by app. For each app, it shows which organisation has the largest share of its own money inside.</li>
+              <li><strong>What-if drill:</strong> if an app were drained right now, it shows who gets hurt, how badly, and who still has live approvals to it. Each approval is <strong>checked on-chain</strong>, so the amount that could be pulled is real money, not history.</li>
+              <li><strong>Exploit detection:</strong> watches each app's tokens for crashes and depegs, measured against ETH so market-wide selloffs don't trigger it, and confirms alerts against DefiLlama's hack list.</li>
+              <li><strong>Security layer:</strong> follows proxies to find who can swap the contract code (a single key, a Safe, a timelock or a governor), then adds upgrade history, audits and past hacks for a 0–100 risk score.</li>
+              <li><strong>BD built in:</strong> every exposed wallet gets a 0–100 score, with every point shown, and a ready first message. There's also a pipeline and a public contagion report published under a permanent link.</li>
+            </ul>
+          </div>
+        </div>
+        </div></div>
+        <div class="project-foot">
+          <div class="stack-chips">
+            <span class="chip">Next.js 16</span><span class="chip">React 19</span><span class="chip">TypeScript</span>
+            <span class="chip">Zod</span><span class="chip">Vitest</span><span class="chip">Zerion API</span>
+            <span class="chip">Neon Postgres</span><span class="chip">Vercel</span><span class="chip">GitHub Actions</span>
+            <span class="chip">DefiLlama</span><span class="chip">Blockscout</span><span class="chip">EVM RPC</span>
+          </div>
+          <div class="project-links">
+            <a href="https://fault-lines-radar.vercel.app" target="_blank" rel="noopener">→ live app</a>
+            <a href="https://github.com/0xaitch/fault-lines" target="_blank" rel="noopener">→ github</a>
           </div>
         </div>
       </article>
